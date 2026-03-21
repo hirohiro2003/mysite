@@ -75,6 +75,10 @@ No linter or formatter has been configured. When established, document:
 | `.env.example` | Template for environment variables |
 | `.gitignore` | Files excluded from version control |
 
+## コミュニケーションスタイル
+
+- **常に日本語で返答する**
+
 ## Instructions for AI Assistants
 
 - **Read before editing**: Always read a file before modifying it
