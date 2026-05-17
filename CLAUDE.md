@@ -1,89 +1,100 @@
 # CLAUDE.md
 
-This file provides guidance to AI assistants (Claude and others) working on this repository.
+このファイルは、このリポジトリで作業するAIアシスタント（Claude など）へのガイダンスを提供します。
 
-## Project Overview
+## プロジェクト概要
 
-**mysite** is a web project currently in its initial setup phase. The repository is hosted at `hirohiro2003/mysite` and is in early development — no application code, framework, or dependencies have been added yet.
+**mysite** は初期セットアップ段階にあるWebプロジェクトです。リポジトリは `hirohiro2003/mysite` でホストされており、まだアプリケーションコード・フレームワーク・依存関係は追加されていません。
 
-## Repository Status
+## リポジトリの現状
 
-- **State**: Empty / initial scaffolding
-- **Current content**: `README.md` only
-- **Technology stack**: Not yet determined
-- **Active development branch**: `claude/add-claude-documentation-BiyJG`
+| 項目 | 状態 |
+|------|------|
+| 状態 | 空 / 初期スキャフォールディング |
+| 現在のファイル | `README.md`、`CLAUDE.md` |
+| 技術スタック | 未定 |
+| アクティブ開発ブランチ | `claude/add-claude-documentation-4KMJ7` |
 
-## Git Conventions
+### Git履歴サマリー
 
-### Branch Naming
+- `18e6f99` — `README.md` 作成
+- `ddc1abe` — `CLAUDE.md` 追加
+- `4544983` — 日本語コミュニケーションスタイルを追加
+- `ca880c5` — PR #1 (`claude/add-claude-documentation-BiyJG`) を `main` にマージ
 
-- Claude AI development branches follow the pattern: `claude/<description>-<sessionId>`
-- The main branch is `main` (remote: `origin/main`)
-- A `master` branch also exists locally
+## Git規約
 
-### Commits
+### ブランチ命名
 
-- Commit signing is enabled via SSH key — do not skip signing (`--no-gpg-sign`)
-- Write clear, descriptive commit messages in the imperative mood (e.g., `Add login page`, `Fix navigation bug`)
-- Keep commits focused and atomic
+- Claude AIの開発ブランチは `claude/<description>-<sessionId>` のパターンに従う
+- メインブランチは `main`（リモート: `origin/main`）
+- `claude/` プレフィックスなしのブランチへのプッシュは403エラーになる
 
-### Pushing
+### コミット
 
-Always push with tracking:
+- コミット署名はSSHキーで有効化されている — 署名をスキップしない（`--no-gpg-sign` は使用禁止）
+- コミットメッセージは命令形で記述する（例: `Add login page`、`Fix navigation bug`）
+- コミットはフォーカスされ、アトミックに保つ
+
+### プッシュ
+
+必ずトラッキングを指定してプッシュする:
+
 ```bash
 git push -u origin <branch-name>
 ```
 
-Branch names for Claude sessions must start with `claude/` — pushing to other branches will result in a 403 error.
+### 開発ワークフロー
 
-### Workflow
+1. 指定された `claude/` ブランチで開発する
+2. 説明的なメッセージでコミットする
+3. 同じ `claude/` ブランチにプッシュする
+4. `main` をターゲットとしたプルリクエストを作成する
 
-1. Develop on the designated `claude/` branch
-2. Commit changes with descriptive messages
-3. Push to the same `claude/` branch
-4. Open a pull request targeting `main`
+## 開発セットアップ
 
-## Development Setup
+現時点では必要なセットアップ手順はありません。スタックが決定したら、このセクションを以下の情報で更新してください:
 
-No setup steps are required yet. When the stack is chosen, update this section with:
-- Installation instructions (e.g., `npm install`, `pip install -r requirements.txt`)
-- Environment variable setup (e.g., copy `.env.example` to `.env`)
-- Local development server command
-- Database setup / migration steps
+- インストール手順（例: `npm install`、`pip install -r requirements.txt`）
+- 環境変数のセットアップ（例: `.env.example` を `.env` にコピー）
+- ローカル開発サーバーの起動コマンド
+- データベースのセットアップ / マイグレーション手順
 
-## Testing
+## テスト
 
-No test framework has been configured. When tests are added, document:
-- How to run the full test suite
-- How to run a single test file
-- Coverage reporting commands
+テストフレームワークはまだ設定されていません。テストが追加されたら以下を文書化してください:
 
-## Code Style & Conventions
+- テストスイート全体の実行方法
+- 単一テストファイルの実行方法
+- カバレッジレポートのコマンド
 
-No linter or formatter has been configured. When established, document:
-- Formatter (e.g., Prettier, Black, gofmt)
-- Linter (e.g., ESLint, Flake8, Clippy)
-- How to run checks locally
-- Whether CI enforces formatting
+## コードスタイル & 規約
 
-## Key Files (to be added)
+リンターやフォーマッターはまだ設定されていません。確立されたら以下を文書化してください:
 
-| File | Purpose |
-|------|---------|
-| `README.md` | Project overview and quick-start |
-| `CLAUDE.md` | This file — AI assistant guidance |
-| `.env.example` | Template for environment variables |
-| `.gitignore` | Files excluded from version control |
+- フォーマッター（例: Prettier、Black、gofmt）
+- リンター（例: ESLint、Flake8、Clippy）
+- ローカルでのチェック実行方法
+- CIがフォーマットを強制するかどうか
+
+## 主要ファイル
+
+| ファイル | 目的 |
+|----------|------|
+| `README.md` | プロジェクト概要とクイックスタート |
+| `CLAUDE.md` | このファイル — AIアシスタントへのガイダンス |
+| `.env.example` | 環境変数のテンプレート（追加予定） |
+| `.gitignore` | バージョン管理から除外するファイル（追加予定） |
 
 ## コミュニケーションスタイル
 
 - **常に日本語で返答する**
 
-## Instructions for AI Assistants
+## AIアシスタントへの指示
 
-- **Read before editing**: Always read a file before modifying it
-- **Minimal changes**: Only modify what is directly required by the task
-- **No speculation**: Do not add features, abstractions, or error handling that wasn't requested
-- **Security**: Never commit secrets, credentials, or `.env` files
-- **Branch discipline**: Always work on the designated `claude/` branch; never push to `main` directly
-- **Update this file**: When significant new conventions, dependencies, or workflows are established, update `CLAUDE.md` to reflect the current state
+- **編集前に読む**: ファイルを変更する前に必ず読むこと
+- **最小限の変更**: タスクで直接求められたことだけを変更すること
+- **推測しない**: 求められていない機能、抽象化、エラーハンドリングを追加しないこと
+- **セキュリティ**: シークレット、認証情報、`.env` ファイルをコミットしないこと
+- **ブランチ規律**: 常に指定された `claude/` ブランチで作業し、`main` に直接プッシュしないこと
+- **このファイルを更新する**: 重要な新しい規約、依存関係、ワークフローが確立されたら、現状を反映するよう `CLAUDE.md` を更新すること
